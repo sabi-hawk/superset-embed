@@ -1,24 +1,32 @@
 import React from 'react';
-import logo from './logo.svg';
 import './App.css';
+import SupersetIframe from './SupersetIframe';
 
 function App() {
+  const handleSupersetLoad = () => {
+    console.log('Superset loaded successfully');
+  };
+
+  const handleSupersetError = () => {
+    console.error('Failed to load Superset');
+  };
+
   return (
     <div className="App">
       <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
+        <h1>My Dashboard Portal</h1>
+        <p>Embedded Superset Analytics</p>
       </header>
+      
+      <main className="App-main">
+        <SupersetIframe 
+          dashboardUrl="http://localhost:8088"
+          width="100%"
+          height="800px"
+          onLoad={handleSupersetLoad}
+          onError={handleSupersetError}
+        />
+      </main>
     </div>
   );
 }
